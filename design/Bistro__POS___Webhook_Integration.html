@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro: POS &amp; Webhook Integration | DineLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bistro-cream': '#FCF9F2',
+            'bistro-card': '#FFFFFF',
+            'bistro-sand': '#F4EFE6',
+            'bistro-ink': '#1F1A17',
+            'bistro-muted': '#5E544C',
+            'bistro-terracotta': '#B83B1D',
+            'bistro-terracotta-dark': '#962E15',
+            'bistro-basil': '#1B5E3A',
+            'bistro-border': '#E5DDD0',
+            'bistro-green-bg': '#E6F4EC'
+          },
+          fontFamily: {
+            'editorial': ['"Fraunces"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bistro-cream text-bistro-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-bistro-card border-b border-bistro-border px-6 py-4">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE" alt="DineLink" class="h-9 w-auto shrink-0" data-stitch-original-src="9381702fbc9498e4===../../images/dinelink_logo_transparent.png">
+          <span class="hidden sm:block h-8 w-px bg-bistro-border" aria-hidden="true"></span>
+          <div>
+            <h1 class="font-editorial text-2xl font-bold text-bistro-ink">Standalone or POS-Connected Bridge</h1>
+            <p class="text-xs font-medium text-bistro-muted">Sell standalone to small cafes or bundle directly with your existing POS app</p>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+          <span>Webhook Ready</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 7 cols: Deployment Mode & Webhook Config -->
+      <section class="lg:col-span-7 flex flex-col gap-5">
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-5 flex flex-col gap-4">
+          <h2 class="font-editorial text-lg font-bold text-bistro-ink">1. Choose Venue Mode</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="p-4 rounded-xl bg-bistro-sand border-2 border-bistro-terracotta cursor-pointer flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-bistro-ink">Bundled with POS</span>
+                <input type="radio" name="posMode" checked class="text-bistro-terracotta focus:ring-bistro-terracotta">
+              </div>
+              <p class="text-xs text-bistro-muted">Pushes table orders &amp; service pings straight into your POS KOT queue.</p>
+            </label>
+
+            <label class="p-4 rounded-xl bg-bistro-cream border border-bistro-border cursor-pointer flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-bistro-ink">Standalone Mode</span>
+                <input type="radio" name="posMode" class="text-bistro-terracotta focus:ring-bistro-terracotta">
+              </div>
+              <p class="text-xs text-bistro-muted">No POS hardware needed—uses the single-tab browser Counter Board.</p>
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-5 flex flex-col gap-4">
+          <h2 class="font-editorial text-lg font-bold text-bistro-ink">2. Two-Way POS Webhook &amp; Sync</h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="webhook-url" class="text-xs font-bold text-bistro-muted">POS Order &amp; Pager Webhook URL</label>
+            <input id="webhook-url" type="url" value="https://api.yourpos.app/v1/webhooks/table-events" class="w-full rounded-xl border border-bistro-border bg-bistro-cream px-3.5 py-2.5 font-mono text-xs text-bistro-ink focus:border-bistro-terracotta focus:ring-bistro-terracotta">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-bistro-sand border border-bistro-border flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-bistro-ink">2-Way 86 Stock Sync</p>
+                <p class="text-xs text-bistro-muted">POS ↔ QR Menu (&lt;1s)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">On</span>
+            </div>
+            <div class="p-3 rounded-xl bg-bistro-sand border border-bistro-border flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-bistro-ink">Zone KOT Routing</p>
+                <p class="text-xs text-bistro-muted">Cafe → Kitchen, Cabana → Bar</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">On</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="testPing()" class="px-5 py-2.5 rounded-full bg-bistro-terracotta hover:bg-bistro-terracotta-dark text-white text-xs font-bold transition-colors">
+              Send Test Ping to POS
+            </button>
+          </div>
+          <p id="ping-result" hidden class="text-xs font-semibold text-bistro-basil">✓ 200 OK — Sample Table 4 order &amp; pager payload received by POS.</p>
+        </div>
+
+      </section>
+
+      <!-- Right 5 cols: Live Event Payload Preview -->
+      <aside class="lg:col-span-5 rounded-2xl bg-bistro-card border border-bistro-border p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-base font-bold text-bistro-ink">Live Event Payload</h2>
+          <span class="font-mono text-xs text-bistro-terracotta">JSON • UTF-8</span>
+        </div>
+        <p class="text-xs text-bistro-muted">Clean, uniform payload sent for both dining tables and poolside cabanas:</p>
+
+        <pre class="rounded-xl bg-bistro-sand border border-bistro-border p-4 font-mono text-xs text-bistro-ink overflow-x-auto leading-relaxed">{
+  &#34;event&#34;: &#34;table.service_ping&#34;,
+  &#34;venue_id&#34;: &#34;palma_resort&#34;,
+  &#34;zone&#34;: &#34;poolside_cabana&#34;,
+  &#34;table_id&#34;: &#34;cabana-3&#34;,
+  &#34;action_label&#34;: &#34;Fresh Towels&#34;,
+  &#34;room_charge&#34;: &#34;408&#34;,
+  &#34;timestamp&#34;: &#34;2026-12-15T17:15:00Z&#34;
+}</pre>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    function testPing() {
+      document.getElementById('ping-result').hidden = false;
+    }
+  </script>
+
+
+</body></html>

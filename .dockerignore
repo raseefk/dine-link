@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+.dinelink-state.json
+.dinelink-auth.json
+.dinelink-tenants.json
+.dinelink-sysadmin.json
+backend-java/target
+*.log

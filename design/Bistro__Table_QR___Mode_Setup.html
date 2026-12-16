@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro: Table QR &amp; Mode Setup | DineLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bistro-cream': '#FCF9F2',
+            'bistro-card': '#FFFFFF',
+            'bistro-sand': '#F4EFE6',
+            'bistro-ink': '#1F1A17',
+            'bistro-muted': '#5E544C',
+            'bistro-terracotta': '#B83B1D',
+            'bistro-terracotta-dark': '#962E15',
+            'bistro-basil': '#1B5E3A',
+            'bistro-border': '#E5DDD0',
+            'bistro-green-bg': '#E6F4EC'
+          },
+          fontFamily: {
+            'editorial': ['"Fraunces"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bistro-cream text-bistro-ink font-sans antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-bistro-cream flex flex-col">
+
+    <header class="px-4 pt-4 pb-3 border-b border-bistro-border">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE" alt="DineLink" class="h-6 w-auto mb-2.5" data-stitch-original-src="9381702fbc9498e4===../../images/dinelink_logo_transparent.png">
+      <span class="text-xs font-bold uppercase tracking-wider text-bistro-terracotta">Venue Setup • No POS Required</span>
+      <h1 class="font-editorial text-2xl font-bold text-bistro-ink mt-0.5">Table QR &amp; Mode Settings</h1>
+      <p class="text-xs text-bistro-muted">Zero-app links that load in ~1s on any phone browser.</p>
+    </header>
+
+    <main class="flex-1 px-4 py-4 flex flex-col gap-5">
+
+      <!-- 1. Venue Ordering Mode -->
+      <section class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-3">
+        <h2 class="font-editorial text-base font-bold text-bistro-ink">1. Diner Experience Mode</h2>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-bistro-sand border border-bistro-terracotta cursor-pointer">
+          <input type="radio" name="venueMode" checked class="mt-0.5 text-bistro-terracotta focus:ring-bistro-terracotta">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Full Self-Ordering + Table Pager</p>
+            <p class="text-xs text-bistro-muted">Diners browse, add smart combos, and send orders straight to your counter tab.</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-bistro-cream border border-bistro-border cursor-pointer">
+          <input type="radio" name="venueMode" class="mt-0.5 text-bistro-terracotta focus:ring-bistro-terracotta">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Browse + Table Pager Only</p>
+            <p class="text-xs text-bistro-muted">Best for full-service cafes: fast menu + Waiter, Water &amp; Bill buttons.</p>
+          </div>
+        </label>
+      </section>
+
+      <!-- 2. Table QR Link Preview -->
+      <section class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-base font-bold text-bistro-ink">2. Table QR Links (1–12)</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">12 Ready</span>
+        </div>
+
+        <div class="rounded-xl bg-bistro-sand border border-bistro-border p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[28px] text-bistro-ink" aria-hidden="true">qr_code_2</span>
+            <div>
+              <p class="text-xs font-bold text-bistro-ink">Table 4 • Window Booth</p>
+              <p class="font-mono text-xs text-bistro-terracotta">dinelink.app/cafe-nook/t4</p>
+            </div>
+          </div>
+          <button type="button" onclick="this.textContent=&#39;Copied ✓&#39;" class="px-3 py-1.5 rounded-full bg-bistro-card border border-bistro-border text-xs font-bold text-bistro-ink hover:bg-bistro-border">
+            Copy
+          </button>
+        </div>
+
+        <button type="button" onclick="this.textContent=&#39;Table Tent PDF Ready ✓&#39;" class="w-full py-2.5 px-4 rounded-full bg-bistro-terracotta hover:bg-bistro-terracotta-dark text-white text-xs font-bold transition-colors">
+          Generate Printable QR Table Tents
+        </button>
+      </section>
+
+      <!-- 3. Growth & Integrations -->
+      <section class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-3">
+        <h2 class="font-editorial text-base font-bold text-bistro-ink">3. Growth &amp; POS Add-Ons</h2>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-semibold text-bistro-ink">Multilingual Auto-Translate</p>
+            <p class="text-xs text-bistro-muted">EN, HI, AR, ML, FR by phone locale</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">Active</span>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-bistro-border pt-2.5">
+          <div>
+            <p class="text-sm font-semibold text-bistro-ink">Post-Bill Google Review Nudge</p>
+            <p class="text-xs text-bistro-muted">Prompts 5-star review after bill settle</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">Active</span>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-bistro-border pt-2.5">
+          <div>
+            <p class="text-sm font-semibold text-bistro-ink">POS Webhook Export</p>
+            <p class="text-xs text-bistro-muted">Standalone today • Optional API sync</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-sand text-bistro-muted text-xs font-semibold">Optional</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

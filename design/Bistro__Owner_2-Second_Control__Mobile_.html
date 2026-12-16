@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro: Owner 2-Second Control (Mobile) | DineLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bistro-cream': '#FCF9F2',
+            'bistro-card': '#FFFFFF',
+            'bistro-sand': '#F4EFE6',
+            'bistro-ink': '#1F1A17',
+            'bistro-muted': '#5E544C',
+            'bistro-terracotta': '#B83B1D',
+            'bistro-terracotta-dark': '#962E15',
+            'bistro-basil': '#1B5E3A',
+            'bistro-saffron': '#B45309',
+            'bistro-border': '#E5DDD0',
+            'bistro-green-bg': '#E6F4EC',
+            'bistro-amber-bg': '#FEF3C7',
+            'bistro-red-bg': '#FEE2E2',
+            'bistro-red-text': '#991B1B'
+          },
+          fontFamily: {
+            'editorial': ['"Fraunces"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bistro-cream text-bistro-ink font-sans antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-bistro-cream flex flex-col">
+
+    <!-- Owner Mobile Header -->
+    <header class="px-4 pt-4 pb-3 border-b border-bistro-border flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE" alt="DineLink" class="h-6 w-auto shrink-0" data-stitch-original-src="9381702fbc9498e4===../../images/dinelink_logo_transparent.png">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-semibold">
+          <span>+₹2,840 Upsells</span>
+        </span>
+      </div>
+
+      <div class="flex items-end justify-between gap-2">
+        <div>
+          <h1 class="font-editorial text-2xl font-bold text-bistro-ink">Cafe Nook Floor</h1>
+          <p class="text-xs text-bistro-muted">12 active tables • Instant sync to all QR menus</p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bistro-sand border border-bistro-border text-[11px] font-bold text-bistro-terracotta shrink-0">
+          <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bolt</span>
+          <span>2s Control</span>
+        </span>
+      </div>
+
+      <!-- Segmented Tabs -->
+      <div role="tablist" aria-label="Owner tabs" class="grid grid-cols-3 gap-1 p-1 rounded-full bg-bistro-sand border border-bistro-border">
+        <button role="tab" id="t-stock" aria-selected="true" onclick="switchOwnerTab(&#39;stock&#39;, this)" class="owner-tab py-2 rounded-full bg-bistro-terracotta text-white text-xs font-bold">86 / Stock</button>
+        <button role="tab" id="t-sched" aria-selected="false" onclick="switchOwnerTab(&#39;sched&#39;, this)" class="owner-tab py-2 rounded-full text-bistro-muted text-xs font-semibold">Schedules</button>
+        <button role="tab" id="t-stats" aria-selected="false" onclick="switchOwnerTab(&#39;stats&#39;, this)" class="owner-tab py-2 rounded-full text-bistro-muted text-xs font-semibold">Analytics</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 py-4 flex flex-col gap-4">
+
+      <!-- TAB 1: INSTANT 86 / STOCK -->
+      <section id="p-stock" class="owner-panel flex flex-col gap-3">
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Dark Chocolate Croissant</p>
+            <p class="status-txt text-xs font-semibold text-bistro-red-text">86&#39;d — Back at 4:00 PM</p>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle Chocolate Croissant" onclick="flipSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-red-bg border border-bistro-red-text p-1">
+            <span class="knob inline-block h-5 w-5 translate-x-0 rounded-full bg-bistro-red-text transition-transform"></span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Caramelized Basque Cheesecake</p>
+            <p class="status-txt text-xs font-semibold text-bistro-saffron">Low Stock • &#34;Only 3 left&#34; badge</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Basque Cheesecake" onclick="flipSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-basil p-1">
+            <span class="knob inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Charred Sourdough Tartine</p>
+            <p class="status-txt text-xs font-medium text-bistro-basil">In Stock • Golden Pick</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Sourdough Tartine" onclick="flipSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-basil p-1">
+            <span class="knob inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Single-Origin Iced Oat Latte</p>
+            <p class="status-txt text-xs font-medium text-bistro-basil">In Stock • ₹180</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Iced Oat Latte" onclick="flipSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-basil p-1">
+            <span class="knob inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: TIME-BASED MENUS & HAPPY HOURS -->
+      <section id="p-sched" hidden class="owner-panel flex flex-col gap-3">
+        <div class="rounded-2xl bg-bistro-card border-2 border-bistro-terracotta p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Morning Bakery (7 AM – 11 AM)</p>
+            <p class="text-xs text-bistro-basil font-semibold">Active right now • Auto-switches at 11 AM</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">Live</span>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Lunch Combos (12 PM – 3 PM)</p>
+            <p class="text-xs text-bistro-muted">Tartine + Iced Coffee bundle pricing</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-sand text-bistro-muted text-xs font-semibold">Scheduled</span>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-bistro-ink">Evening Happy Hour (5 PM – 7 PM)</p>
+            <p class="text-xs text-bistro-muted">20% off Cold Brews &amp; Mocktails</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-bistro-sand text-bistro-muted text-xs font-semibold">Scheduled</span>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE MENU ANALYTICS -->
+      <section id="p-stats" hidden class="owner-panel flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5">
+            <p class="text-xs text-bistro-muted font-semibold">Most Viewed</p>
+            <p class="font-editorial text-base font-bold text-bistro-ink mt-1">Sourdough Tartine</p>
+            <p class="font-mono text-xs text-bistro-basil font-bold mt-0.5 tabular-nums">142 views</p>
+          </div>
+          <div class="rounded-2xl bg-bistro-card border border-bistro-border p-3.5">
+            <p class="text-xs text-bistro-muted font-semibold">Peak Pager Hour</p>
+            <p class="font-editorial text-base font-bold text-bistro-ink mt-1 tabular-nums">10–11 AM</p>
+            <p class="font-mono text-xs text-bistro-terracotta font-bold mt-0.5 tabular-nums">28 requests</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-bistro-ink">Cart-Abandoned Insight</p>
+            <span class="font-mono text-xs font-bold text-bistro-saffron tabular-nums">18% drop</span>
+          </div>
+          <p class="text-xs text-bistro-muted">Basque Cheesecake is often removed—suggest a coffee pairing chip to lift conversion.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function switchOwnerTab(id, btn) {
+      document.querySelectorAll('.owner-tab').forEach(t => {
+        const active = t === btn;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'owner-tab py-2 rounded-full bg-bistro-terracotta text-white text-xs font-bold'
+          : 'owner-tab py-2 rounded-full text-bistro-muted text-xs font-semibold';
+      });
+      document.querySelectorAll('.owner-panel').forEach(p => {
+        p.hidden = p.id !== 'p-' + id;
+      });
+    }
+
+    function flipSwitch(btn) {
+      const on = btn.getAttribute('aria-checked') === 'true';
+      const next = !on;
+      btn.setAttribute('aria-checked', next ? 'true' : 'false');
+      const txt = btn.parentElement.querySelector('.status-txt');
+      const knob = btn.querySelector('.knob');
+      if (next) {
+        btn.className = 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-basil p-1';
+        knob.className = 'knob inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform';
+        txt.textContent = 'In Stock • Live on diner menus';
+        txt.className = 'status-txt text-xs font-medium text-bistro-basil';
+      } else {
+        btn.className = 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-bistro-red-bg border border-bistro-red-text p-1';
+        knob.className = 'knob inline-block h-5 w-5 translate-x-0 rounded-full bg-bistro-red-text transition-transform';
+        txt.textContent = "86'd — Hidden from diners";
+        txt.className = 'status-txt text-xs font-semibold text-bistro-red-text';
+      }
+    }
+  </script>
+
+
+</body></html>

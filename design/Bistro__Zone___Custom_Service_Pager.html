@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro: Zone &amp; Custom Service Pager | DineLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bistro-cream': '#FCF9F2',
+            'bistro-card': '#FFFFFF',
+            'bistro-sand': '#F4EFE6',
+            'bistro-ink': '#1F1A17',
+            'bistro-muted': '#5E544C',
+            'bistro-terracotta': '#B83B1D',
+            'bistro-terracotta-dark': '#962E15',
+            'bistro-basil': '#1B5E3A',
+            'bistro-border': '#E5DDD0',
+            'bistro-green-bg': '#E6F4EC'
+          },
+          fontFamily: {
+            'editorial': ['"Fraunces"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bistro-cream text-bistro-ink font-sans antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-bistro-cream flex flex-col">
+
+    <header class="px-4 pt-4 pb-3 border-b border-bistro-border flex flex-col gap-3">
+      <div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE" alt="DineLink" class="h-6 w-auto mb-2.5" data-stitch-original-src="9381702fbc9498e4===../../images/dinelink_logo_transparent.png">
+        <span class="text-xs font-bold uppercase tracking-wider text-bistro-terracotta">Zone Configuration</span>
+        <h1 class="font-editorial text-2xl font-bold text-bistro-ink mt-0.5">Custom Service Pager</h1>
+        <p class="text-xs text-bistro-muted">Set different quick-request buttons per dining zone.</p>
+      </div>
+
+      <!-- Zone Selector -->
+      <div role="tablist" aria-label="Select zone" class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-bistro-sand border border-bistro-border">
+        <button role="tab" aria-selected="true" onclick="selectZone(&#39;dining&#39;, this)" class="zone-tab py-2 rounded-full bg-bistro-terracotta text-white text-xs font-bold">Cafe / Dining (T1–T12)</button>
+        <button role="tab" aria-selected="false" onclick="selectZone(&#39;cabana&#39;, this)" class="zone-tab py-2 rounded-full text-bistro-muted text-xs font-semibold">Pool Cabanas (C1–C8)</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 py-4 flex flex-col gap-5">
+
+      <!-- Configurable Button Slots -->
+      <section class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-base font-bold text-bistro-ink">Diner Dock Buttons (2 Slots)</h2>
+          <span id="zone-badge" class="px-2.5 py-0.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-bold">Dining Preset</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-bistro-muted" for="slot-1">Button 1 Label</label>
+          <input id="slot-1" type="text" value="Waiter" oninput="syncPreview()" class="w-full rounded-xl border border-bistro-border bg-bistro-cream px-3 py-2 text-sm font-semibold text-bistro-ink focus:border-bistro-terracotta focus:ring-bistro-terracotta">
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-bistro-muted" for="slot-2">Button 2 Label</label>
+          <input id="slot-2" type="text" value="Water" oninput="syncPreview()" class="w-full rounded-xl border border-bistro-border bg-bistro-cream px-3 py-2 text-sm font-semibold text-bistro-ink focus:border-bistro-terracotta focus:ring-bistro-terracotta">
+        </div>
+
+        <div class="flex flex-col gap-1.5 pt-1">
+          <span class="text-xs font-bold text-bistro-muted">Quick Presets</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applyPreset(&#39;Waiter&#39;, &#39;Water&#39;)" class="px-3 py-1 rounded-full bg-bistro-sand border border-bistro-border text-xs font-semibold text-bistro-ink hover:bg-bistro-border">Waiter + Water</button>
+            <button type="button" onclick="applyPreset(&#39;Towels&#39;, &#39;Ice / Shade&#39;)" class="px-3 py-1 rounded-full bg-bistro-sand border border-bistro-border text-xs font-semibold text-bistro-ink hover:bg-bistro-border">Towels + Ice / Shade</button>
+            <button type="button" onclick="applyPreset(&#39;Cutlery&#39;, &#39;Sauce / Chili&#39;)" class="px-3 py-1 rounded-full bg-bistro-sand border border-bistro-border text-xs font-semibold text-bistro-ink hover:bg-bistro-border">Cutlery + Sauce</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Diner Dock Preview -->
+      <section class="rounded-2xl bg-bistro-sand border border-bistro-border p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-base font-bold text-bistro-ink">Live Diner Phone Preview</h2>
+          <span id="preview-url" class="font-mono text-xs text-bistro-terracotta">.../t4</span>
+        </div>
+
+        <div class="rounded-2xl bg-bistro-cream border border-bistro-border p-3 flex items-center gap-2">
+          <div class="flex-1 py-2.5 px-2 rounded-full bg-bistro-card border border-bistro-border text-xs font-semibold text-bistro-ink inline-flex items-center justify-center gap-1">
+            <span id="prev-icon-1" class="material-symbols-outlined text-[16px] text-bistro-terracotta" aria-hidden="true">room_service</span>
+            <span id="prev-lbl-1">Waiter</span>
+          </div>
+          <div class="flex-1 py-2.5 px-2 rounded-full bg-bistro-card border border-bistro-border text-xs font-semibold text-bistro-ink inline-flex items-center justify-center gap-1">
+            <span id="prev-icon-2" class="material-symbols-outlined text-[16px] text-bistro-basil" aria-hidden="true">water_drop</span>
+            <span id="prev-lbl-2">Water</span>
+          </div>
+          <div class="flex-[1.5] py-2.5 px-3 rounded-full bg-bistro-terracotta text-white text-xs font-bold inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+            <span>Order • ₹420</span>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" onclick="this.textContent=&#39;Saved to Zone QR Links ✓&#39;" class="w-full py-3 px-4 rounded-full bg-bistro-terracotta hover:bg-bistro-terracotta-dark text-white text-sm font-bold transition-colors">
+        Save Zone Service Buttons
+      </button>
+
+    </main>
+  </div>
+
+  <script>
+    function selectZone(zone, btn) {
+      document.querySelectorAll('.zone-tab').forEach(t => {
+        const active = t === btn;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'zone-tab py-2 rounded-full bg-bistro-terracotta text-white text-xs font-bold'
+          : 'zone-tab py-2 rounded-full text-bistro-muted text-xs font-semibold';
+      });
+      if (zone === 'cabana') {
+        document.getElementById('zone-badge').textContent = 'Cabana Preset';
+        document.getElementById('preview-url').textContent = '.../cabana-3';
+        document.getElementById('prev-icon-1').textContent = 'dry_cleaning';
+        document.getElementById('prev-icon-2').textContent = 'ac_unit';
+        applyPreset('Towels', 'Ice / Shade');
+      } else {
+        document.getElementById('zone-badge').textContent = 'Dining Preset';
+        document.getElementById('preview-url').textContent = '.../t4';
+        document.getElementById('prev-icon-1').textContent = 'room_service';
+        document.getElementById('prev-icon-2').textContent = 'water_drop';
+        applyPreset('Waiter', 'Water');
+      }
+    }
+
+    function applyPreset(b1, b2) {
+      document.getElementById('slot-1').value = b1;
+      document.getElementById('slot-2').value = b2;
+      syncPreview();
+    }
+
+    function syncPreview() {
+      document.getElementById('prev-lbl-1').textContent = document.getElementById('slot-1').value || 'Button 1';
+      document.getElementById('prev-lbl-2').textContent = document.getElementById('slot-2').value || 'Button 2';
+    }
+  </script>
+
+
+</body></html>

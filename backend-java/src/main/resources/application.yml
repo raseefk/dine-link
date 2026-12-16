@@ -1,0 +1,51 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: dinelink-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/dinelink}
+    username: ${SPRING_DATASOURCE_USERNAME:dinelink}
+    password: ${SPRING_DATASOURCE_PASSWORD:dinelink_local_dev}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 4
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mvc:
+    async:
+      request-timeout: -1
+
+dinelink:
+  default-tenant-slug: cafe-nook
+  staff-username: ${STAFF_USERNAME:cafenook}
+  staff-passcode: ${STAFF_PASSCODE:}
+  system-admin-username: ${SYSTEM_ADMIN_USERNAME:sysadmin}
+  system-admin-password: ${SYSTEM_ADMIN_PASSWORD:}
+  system-admin-passcode: ${SYSTEM_ADMIN_PASSCODE:}
+  qr-encryption-key: ${QR_ENCRYPTION_KEY:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

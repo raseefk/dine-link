@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Appetite-First Diner Menu | DineLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bistro-cream': '#FCF9F2',
+            'bistro-card': '#FFFFFF',
+            'bistro-sand': '#F4EFE6',
+            'bistro-ink': '#1F1A17',
+            'bistro-muted': '#5E544C',
+            'bistro-terracotta': '#B83B1D',
+            'bistro-terracotta-dark': '#962E15',
+            'bistro-basil': '#1B5E3A',
+            'bistro-saffron': '#B45309',
+            'bistro-border': '#E5DDD0',
+            'bistro-green-bg': '#E6F4EC',
+            'bistro-amber-bg': '#FEF3C7',
+            'bistro-red-bg': '#FEE2E2',
+            'bistro-red-text': '#991B1B'
+          },
+          fontFamily: {
+            'editorial': ['"Fraunces"', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bistro-cream text-bistro-ink font-sans antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-bistro-cream flex flex-col relative">
+
+    <!-- Top Venue & Psychology Bar -->
+    <header class="px-4 pt-4 pb-3 flex flex-col gap-3 border-b border-bistro-border bg-bistro-cream">
+      <div class="flex items-center justify-between gap-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE" alt="DineLink" class="h-6 w-auto shrink-0" data-stitch-original-src="9381702fbc9498e4===../../images/dinelink_logo_transparent.png">
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-bistro-sand border border-bistro-border">
+            <span class="material-symbols-outlined text-[13px] text-bistro-terracotta" aria-hidden="true">qr_code_2</span>
+            <span class="font-mono text-[11px] font-medium text-bistro-muted">dinelink.app/cafe-nook/t4</span>
+          </div>
+          <button id="lang-btn" type="button" onclick="cycleLang()" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-bistro-card border border-bistro-border text-xs font-semibold text-bistro-ink hover:bg-bistro-sand transition-colors">
+            <span class="material-symbols-outlined text-[14px] text-bistro-terracotta" aria-hidden="true">translate</span>
+            <span id="lang-text">EN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-2">
+        <div>
+          <h1 class="font-editorial text-3xl font-bold tracking-tight text-bistro-ink">Cafe Nook</h1>
+          <p class="text-xs font-medium text-bistro-muted">Table 4 • Fresh Morning Bake (till 11 AM)</p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-semibold">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+          <span>Live Menu</span>
+        </span>
+      </div>
+
+      <!-- Mood / Craving Filter Chips (Psychology: Craving-based discovery) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" aria-label="Craving filters">
+        <button type="button" onclick="filterCraving(&#39;all&#39;, this)" class="craving-chip shrink-0 px-3.5 py-1.5 rounded-full bg-bistro-terracotta text-white text-xs font-semibold">All Cravings</button>
+        <button type="button" onclick="filterCraving(&#39;signature&#39;, this)" class="craving-chip shrink-0 px-3.5 py-1.5 rounded-full bg-bistro-card border border-bistro-border text-bistro-ink text-xs font-semibold">Most Ordered</button>
+        <button type="button" onclick="filterCraving(&#39;veg&#39;, this)" class="craving-chip shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-bistro-card border border-bistro-border text-bistro-basil text-xs font-semibold">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">eco</span>
+          <span>Pure Veg</span>
+        </button>
+        <button type="button" onclick="filterCraving(&#39;sweet&#39;, this)" class="craving-chip shrink-0 px-3.5 py-1.5 rounded-full bg-bistro-card border border-bistro-border text-bistro-ink text-xs font-semibold">Sweet Fix</button>
+      </div>
+    </header>
+
+    <!-- Main Appetite-First Content -->
+    <main class="flex-1 px-4 pt-4 pb-32 flex flex-col gap-5">
+
+      <!-- 1. GOLDEN TRIANGLE HERO: Chef's Signature + Social Proof -->
+      <section aria-label="Chef&#39;s Signature Spotlight" class="dish-item" data-cat="signature veg">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-bistro-terracotta">Chef&#39;s Signature • Golden Pick</span>
+          <span class="inline-flex items-center gap-1 text-xs font-semibold text-bistro-saffron">
+            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span>4.9 (34 ordered today)</span>
+          </span>
+        </div>
+
+        <article class="rounded-2xl bg-bistro-card border border-bistro-border overflow-hidden shadow-sm">
+          <div class="relative h-48 w-full bg-bistro-sand">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJn8LjbfG3kcKaIAS-MF8whiDz2Z-49aZm3YTvs_65xjC4pHKiYsVOL7W2ss-RcvreqEQSG3RmwVffWHR15vyJAkISOV_V16H-fH0bi1jbPVT_UMjpFaSWa40YQ3KdKjDy0eKjGBrsHvIzWLsCH-fgi5agoiri29INlKI02rfdww55yiAGD__lwW86N7ncRMgxk_XEnMBfOwc5XqYS5SteJO3AoULbo_M0UDOuFEzzyzxNPGEB_Q" alt="Sourdough avocado and heirloom tomato tartine" class="w-full h-full object-cover" data-stitch-original-src="8d18499fee561898===../../images/dish_tartine.jpg">
+            <div class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bistro-basil text-white text-xs font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">eco</span>
+              <span>Veg • Freshly Plated</span>
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-editorial text-xl font-bold text-bistro-ink">Charred Sourdough &amp; Avocado Tartine</h2>
+                <p class="text-sm text-bistro-muted mt-0.5 text-pretty">Crisp wood-fired sourdough, whipped avocado, sweet heirloom tomatoes &amp; warm chili oil.</p>
+              </div>
+              <span class="font-mono text-base font-semibold text-bistro-ink tabular-nums shrink-0">240</span>
+            </div>
+
+            <!-- High-Margin Combo Anchor (Psychology: Decoy / Bundle Lift) -->
+            <div class="rounded-xl bg-bistro-sand border border-bistro-border p-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-bistro-terracotta" aria-hidden="true">local_cafe</span>
+                <div>
+                  <p class="text-xs font-semibold text-bistro-ink">Pair with Iced Oat Latte (+80)</p>
+                  <p class="text-xs text-bistro-basil font-medium">Save 100 vs ordering separate</p>
+                </div>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Tartine + Iced Latte Combo&#39;, 320)" class="px-3 py-1.5 rounded-full bg-bistro-card border border-bistro-terracotta text-bistro-terracotta text-xs font-bold hover:bg-bistro-terracotta hover:text-white transition-colors">
+                + Combo
+              </button>
+            </div>
+
+            <button type="button" onclick="addToCart(&#39;Sourdough Avocado Tartine&#39;, 240)" class="w-full py-2.5 px-4 rounded-full bg-bistro-terracotta hover:bg-bistro-terracotta-dark text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+              <span>Add to Table Order</span>
+              <span class="font-mono tabular-nums">• ₹240</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. SCARCITY & SENSORY PICKS (Loss Aversion Psychology) -->
+      <section class="flex flex-col gap-3" aria-label="Fresh from the oven and bar">
+        <h2 class="font-editorial text-xl font-bold text-bistro-ink">Fresh From the Bar &amp; Oven</h2>
+
+        <!-- Card A: Scarcity Cue ("Only 3 Left") -->
+        <article class="dish-item rounded-2xl bg-bistro-card border border-bistro-border p-3 flex items-center gap-3" data-cat="sweet veg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC688ZnZC2tSxTLLTEBQGbscTbexf442EKhvD09vtIWHeSFFDxPQqSZswDVjeWnaubuPAEu6G9z5FjS5XjaBcSi8L0fs18e4g8TZSCIdB2fePlksVjWpa9I7ll0c8LzbwD93sKH9JbvO-9zylYLj2EtN7XVcALVpPidV4zBEoPv3-DvMK5Z20dHVjebCJbo2WmK85YmhnLkZzBu5JfIsLrLiebKhv2g74TXmp_8ilz2kSxWg_0sH9YZ1N0" alt="Burnt Basque cheesecake" class="w-24 h-24 rounded-xl object-cover shrink-0 bg-bistro-sand" data-stitch-original-src="ada04cb52c1d8889===../../images/dish_cheesecake.jpg">
+          <div class="flex-1 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-bistro-amber-bg text-bistro-saffron text-xs font-bold">Only 3 slices left</span>
+              <span class="font-mono text-sm font-semibold text-bistro-ink tabular-nums">260</span>
+            </div>
+            <h3 class="font-editorial text-base font-bold text-bistro-ink">Caramelized Basque Cheesecake</h3>
+            <p class="text-xs text-bistro-muted line-clamp-2">Velvety vanilla bean center with toasted crust.</p>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="addToCart(&#39;Basque Cheesecake&#39;, 260)" class="px-3.5 py-1.5 rounded-full bg-bistro-terracotta text-white text-xs font-semibold hover:bg-bistro-terracotta-dark transition-colors">
+                Add +260
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card B: High-Margin Beverage -->
+        <article class="dish-item rounded-2xl bg-bistro-card border border-bistro-border p-3 flex items-center gap-3" data-cat="veg signature">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnIV0dz06MFTZQgBN0pouuNGIQJkeZPeyeksEtCZ4bg1bucmzpyOp2O5x631m43DypQW40Nt3V8pFIiXpSQZChdZ7DPRgfV1esU_AZ3xBsvJd-bNkWE7yf6FqiWUz2bDEpiFjmkWtKte0y2Xi-O6tU-fNCNSvgwh8OnkFFnSBfgk7zVV1k5auQzM5v-IBWFsfnwE6ywoNP4A7PGj9tEGqEIu5jGlaAaFjfckwtQFas5mQW9D66sBzDPKo" alt="Iced oat milk latte" class="w-24 h-24 rounded-xl object-cover shrink-0 bg-bistro-sand" data-stitch-original-src="b7ae68d372f2bb42===../../images/dish_iced_latte.jpg">
+          <div class="flex-1 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-bistro-green-bg text-bistro-basil text-xs font-semibold">Vegan • Refreshing</span>
+              <span class="font-mono text-sm font-semibold text-bistro-ink tabular-nums">180</span>
+            </div>
+            <h3 class="font-editorial text-base font-bold text-bistro-ink">Single-Origin Iced Oat Latte</h3>
+            <p class="text-xs text-bistro-muted line-clamp-2">Double espresso pulled over chilled creamy oat milk.</p>
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="addToCart(&#39;Iced Oat Latte&#39;, 180)" class="px-3.5 py-1.5 rounded-full bg-bistro-terracotta text-white text-xs font-semibold hover:bg-bistro-terracotta-dark transition-colors">
+                Add +180
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. SOFT 86'D SECTION (Avoids Disappointment Friction) -->
+      <section class="rounded-2xl bg-bistro-sand border border-bistro-border p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvkwRHSpkDaXtxifD_HUihFk1d5QPN_uThYtBN1Oa5RKBVhr25LxniQ-5NkelSrZktD2fma5aDS8YPOV_SGGYOREfodgU8WRr0N5WNPoNPT5pj5HgCw1cmSle4jQqACRZx_d01jx4LnpL9yE_XF25Jf98rrfFNlq_CdNmpzXKki8ueprIM4FH07Lv3tiSD8_UuHH5MjP8c_lVNrRFEeGkq_vEoLbKmnvx2CbHd8JKrI5GMAkDUHtcrOA" alt="Chocolate croissant" class="w-12 h-12 rounded-lg object-cover grayscale opacity-60 shrink-0" data-stitch-original-src="ffdcfad7206a2d51===../../images/dish_croissant.jpg">
+          <div>
+            <p class="text-xs font-bold text-bistro-ink">Dark Chocolate Croissant</p>
+            <p class="text-xs text-bistro-muted">Sold out this morning • Next warm batch at 4:00 PM</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-bistro-red-bg text-bistro-red-text text-xs font-semibold shrink-0">86&#39;d</span>
+      </section>
+
+      <!-- 4. POST-BILL GOOGLE REVIEW & LOYALTY NUDGE -->
+      <section class="rounded-2xl bg-bistro-card border border-bistro-border p-4 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-bistro-saffron" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <h2 class="font-editorial text-base font-bold text-bistro-ink">Loving your table experience?</h2>
+        </div>
+        <p class="text-xs text-bistro-muted">Tap after settling your bill to share a quick 5-star Google review.</p>
+        <button type="button" onclick="this.textContent=&#39;Thank you for supporting Cafe Nook! ★&#39;" class="mt-1 w-full py-2 px-4 rounded-full bg-bistro-sand border border-bistro-border text-xs font-bold text-bistro-ink hover:bg-bistro-border transition-colors">
+          Leave a 1-Tap Google Review
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Floating One-Tap Service Pager & Order Bar -->
+    <nav aria-label="Table service and cart" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto z-30 p-3 bg-bistro-cream border-t border-bistro-border">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="pingCounter(&#39;Waiter called to Table 4&#39;)" class="flex-1 py-2.5 px-2 rounded-full bg-bistro-card border border-bistro-border text-xs font-semibold text-bistro-ink inline-flex items-center justify-center gap-1 hover:bg-bistro-sand transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-bistro-terracotta" aria-hidden="true">room_service</span>
+          <span>Waiter</span>
+        </button>
+        <button type="button" onclick="pingCounter(&#39;Water requested for Table 4&#39;)" class="flex-1 py-2.5 px-2 rounded-full bg-bistro-card border border-bistro-border text-xs font-semibold text-bistro-ink inline-flex items-center justify-center gap-1 hover:bg-bistro-sand transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-bistro-basil" aria-hidden="true">water_drop</span>
+          <span>Water</span>
+        </button>
+        <button type="button" onclick="pingCounter(&#39;Bill (UPI) requested for Table 4&#39;)" class="flex-[1.6] py-2.5 px-3 rounded-full bg-bistro-terracotta hover:bg-bistro-terracotta-dark text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+          <span id="cart-summary" class="font-mono tabular-nums">Order (2) • ₹420</span>
+        </button>
+      </div>
+      <p id="pager-toast" hidden class="text-center text-xs font-semibold text-bistro-basil mt-1.5"></p>
+    </nav>
+
+  </div>
+
+  <script>
+    let count = 2;
+    let total = 420;
+
+    function addToCart(name, price) {
+      count += 1;
+      total += price;
+      document.getElementById('cart-summary').textContent = `Order (${count}) • ₹${total}`;
+      pingCounter(`Added ${name}`);
+    }
+
+    function pingCounter(msg) {
+      const toast = document.getElementById('pager-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+    }
+
+    function filterCraving(cat, btn) {
+      document.querySelectorAll('.craving-chip').forEach(c => {
+        const active = c === btn;
+        c.classList.toggle('bg-bistro-terracotta', active);
+        c.classList.toggle('text-white', active);
+        c.classList.toggle('bg-bistro-card', !active);
+        c.classList.toggle('border', !active);
+        c.classList.toggle('border-bistro-border', !active);
+        c.classList.toggle('text-bistro-ink', !active);
+      });
+      document.querySelectorAll('.dish-item').forEach(item => {
+        item.hidden = cat !== 'all' && !item.dataset.cat.includes(cat);
+      });
+    }
+
+    const langs = ['EN', 'HI', 'AR', 'FR'];
+    let li = 0;
+    function cycleLang() {
+      li = (li + 1) % langs.length;
+      document.getElementById('lang-text').textContent = langs[li];
+      pingCounter(`Auto-translated to ${langs[li]}`);
+    }
+  </script>
+
+
+</body></html>

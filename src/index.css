@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bistro-cream: #FCF9F2;
+  --color-bistro-card: #FFFFFF;
+  --color-bistro-sand: #F4EFE6;
+  --color-bistro-ink: #1F1A17;
+  --color-bistro-muted: #5E544C;
+  --color-bistro-terracotta: #B83B1D;
+  --color-bistro-terracotta-dark: #962E15;
+  --color-bistro-basil: #1B5E3A;
+  --color-bistro-saffron: #B45309;
+  --color-bistro-border: #E5DDD0;
+  --color-bistro-green-bg: #E6F4EC;
+  --color-bistro-amber-bg: #FEF3C7;
+  --color-bistro-red-bg: #FEE2E2;
+  --color-bistro-red-text: #991B1B;
+
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bistro-cream);
+    color: var(--color-bistro-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes ping-overdue-blink {
+  0%, 100% {
+    background-color: #FEF2F2;
+    border-color: #DC2626;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    background-color: #FEE2E2;
+    border-color: #EA580C;
+    box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.22);
+  }
+}
+
+.ping-overdue-blink {
+  animation: ping-overdue-blink 1.15s ease-in-out infinite;
+}
+
+@keyframes ping-fresh-glow {
+  0% {
+    background-color: #FFEDD5;
+    border-color: #F97316;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+  }
+  50% {
+    background-color: #FFF7ED;
+    border-color: #FB923C;
+    box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.18);
+  }
+  100% {
+    background-color: #FFEDD5;
+    border-color: #F97316;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+  }
+}
+
+.ping-fresh-glow {
+  animation: ping-fresh-glow 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping-overdue-blink {
+    animation: none;
+    background-color: #FEE2E2;
+    border-color: #DC2626;
+  }
+  .ping-fresh-glow {
+    animation: none;
+    background-color: #FFF7ED;
+    border-color: #F97316;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

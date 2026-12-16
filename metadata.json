@@ -1,0 +1,6 @@
+{
+  "name": "DineLink",
+  "description": "Appetite-first QR menu, customizable multi-zone table service pager, live counter board, and 2-second inventory control platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

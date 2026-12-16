@@ -1,0 +1,73 @@
+services:
+  # PostgreSQL 17 Database (strictly internal — NO port exposed to host)
+  postgres:
+    image: postgres:17-alpine
+    container_name: dinelink-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dinelink}
+      POSTGRES_USER: ${POSTGRES_USER:-dinelink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dinelink_local_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dinelink-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dinelink} -d ${POSTGRES_DB:-dinelink}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Java 21 + Spring Boot 3.4 Multi-Tenant Backend (strictly internal — NO port exposed to host)
+  backend:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    container_name: dinelink-backend-java
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-dinelink}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-dinelink}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-dinelink_local_dev}
+      STAFF_USERNAME: ${STAFF_USERNAME:-}
+      STAFF_PASSCODE: ${STAFF_PASSCODE:-}
+      SYSTEM_ADMIN_USERNAME: ${SYSTEM_ADMIN_USERNAME:-}
+      SYSTEM_ADMIN_PASSWORD: ${SYSTEM_ADMIN_PASSWORD:-}
+      SYSTEM_ADMIN_PASSCODE: ${SYSTEM_ADMIN_PASSCODE:-}
+      QR_ENCRYPTION_KEY: ${QR_ENCRYPTION_KEY:-}
+    networks:
+      - dinelink-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 25s
+
+  # React + Nginx Frontend (ONLY container exposing a host port; proxies /api/* internally to backend:8080)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dinelink-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:80"
+    networks:
+      - dinelink-net
+
+networks:
+  dinelink-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
