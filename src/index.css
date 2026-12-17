@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bistro-cream: #FCF9F2;
+  --color-bistro-cream: #FBF7F8;
   --color-bistro-card: #FFFFFF;
-  --color-bistro-sand: #F4EFE6;
-  --color-bistro-ink: #1F1A17;
-  --color-bistro-muted: #5E544C;
-  --color-bistro-terracotta: #B83B1D;
-  --color-bistro-terracotta-dark: #962E15;
-  --color-bistro-basil: #1B5E3A;
-  --color-bistro-saffron: #B45309;
-  --color-bistro-border: #E5DDD0;
-  --color-bistro-green-bg: #E6F4EC;
-  --color-bistro-amber-bg: #FEF3C7;
-  --color-bistro-red-bg: #FEE2E2;
-  --color-bistro-red-text: #991B1B;
+  --color-bistro-sand: #F4EAED;
+  --color-bistro-ink: #24141A;
+  --color-bistro-muted: #664D56;
+  --color-bistro-terracotta: #7F1D3A;
+  --color-bistro-terracotta-dark: #63142B;
+  --color-bistro-basil: #175940;
+  --color-bistro-saffron: #8A4B08;
+  --color-bistro-border: #E7D8DD;
+  --color-bistro-green-bg: #E5F3EC;
+  --color-bistro-amber-bg: #FDF0D5;
+  --color-bistro-red-bg: #FCE7EE;
+  --color-bistro-red-text: #B91C1C;
 
   --font-editorial: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -43,14 +43,14 @@
 
 @keyframes ping-overdue-blink {
   0%, 100% {
-    background-color: #FEF2F2;
-    border-color: #DC2626;
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+    background-color: #FFF5F7;
+    border-color: #B91C1C;
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35);
   }
   50% {
-    background-color: #FEE2E2;
-    border-color: #EA580C;
-    box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.22);
+    background-color: #FCE7EE;
+    border-color: #DC2626;
+    box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.22);
   }
 }
 
@@ -60,19 +60,19 @@
 
 @keyframes ping-fresh-glow {
   0% {
-    background-color: #FFEDD5;
-    border-color: #F97316;
-    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+    background-color: #FDF0D5;
+    border-color: #8A4B08;
+    box-shadow: 0 0 0 4px rgba(138, 75, 8, 0.22);
   }
   50% {
-    background-color: #FFF7ED;
-    border-color: #FB923C;
-    box-shadow: 0 4px 14px -2px rgba(249, 115, 22, 0.18);
+    background-color: #FFF8EB;
+    border-color: #B45309;
+    box-shadow: 0 4px 14px -2px rgba(138, 75, 8, 0.16);
   }
   100% {
-    background-color: #FFEDD5;
-    border-color: #F97316;
-    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+    background-color: #FDF0D5;
+    border-color: #8A4B08;
+    box-shadow: 0 0 0 4px rgba(138, 75, 8, 0.22);
   }
 }
 
@@ -83,13 +83,13 @@
 @media (prefers-reduced-motion: reduce) {
   .ping-overdue-blink {
     animation: none;
-    background-color: #FEE2E2;
-    border-color: #DC2626;
+    background-color: #FCE7EE;
+    border-color: #B91C1C;
   }
   .ping-fresh-glow {
     animation: none;
-    background-color: #FFF7ED;
-    border-color: #F97316;
+    background-color: #FDF0D5;
+    border-color: #8A4B08;
   }
 }
 

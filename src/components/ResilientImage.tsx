@@ -53,9 +53,9 @@ export const DineLinkLogo: React.FC<{ className?: string }> = ({ className = 'h-
 
   if (failed) {
     return (
-      <span className="inline-flex items-center gap-1.5 font-editorial text-xl font-bold tracking-tight text-bistro-ink whitespace-nowrap shrink-0">
-        <span className="w-6 h-6 rounded-lg bg-bistro-terracotta text-white inline-flex items-center justify-center">
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+      <span className="inline-flex items-center gap-2 font-editorial text-xl font-bold tracking-tight text-bistro-ink whitespace-nowrap shrink-0">
+        <span className="w-7 h-7 rounded-lg bg-bistro-terracotta text-white inline-flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
             restaurant_menu
           </span>
         </span>
@@ -68,9 +68,8 @@ export const DineLinkLogo: React.FC<{ className?: string }> = ({ className = 'h-
     <img
       src={DINELINK_LOGO_URL}
       alt="DineLink"
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`${className} w-auto shrink-0`}
+      className={`${className} w-auto object-contain shrink-0`}
     />
   );
 };

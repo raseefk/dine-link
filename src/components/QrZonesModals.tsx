@@ -923,7 +923,7 @@ export const TableInspectorDrawer: React.FC<{
         const dataUrl = await QRCode.toDataURL(fullUrl, {
           margin: 1,
           width: 240,
-          color: { dark: '#1F1A17', light: '#FFFFFF' },
+          color: { dark: '#24141A', light: '#FFFFFF' },
         });
         if (mounted) setQrDataUrl(dataUrl);
       } catch {
@@ -1143,7 +1143,7 @@ export const PrintableTentsModal: React.FC<{
           const dataUrl = await QRCode.toDataURL(url, {
             margin: 1,
             width: 180,
-            color: { dark: '#1F1A17', light: '#FFFFFF' },
+            color: { dark: '#24141A', light: '#FFFFFF' },
           });
           return [tb.id, dataUrl] as const;
         })

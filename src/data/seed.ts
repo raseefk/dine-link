@@ -1,7 +1,7 @@
 import type { AppState } from '../types.ts';
 
 export const DINELINK_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCrsIRFqS2M4ha_8b7rupy66LDA6AACsrblFFoKu2PC7vDe-ROckDkCKKAUYVzQ35AISN2dq6jxXiFjeHoacsO2RdYhvsYq0fsbdRv3pN-oDakuJsdOb3QvHEUNuiGCSUuNmxnMM46_LB1VWTCm6hUk-qdPk0jwtQsJ3kL1tqQ1TpkkIZtgm1uEUErqkzu_H51IwlhM8dSFqriYh9eGKNeqP7HEcNtAPAfr3gh4hWMPj8a_v1Y_nXHCELd26oR17MeMelE';
+  '/assets/aistudio/dinelink_burgundy_logo_transparent_png_979c8b0e.png';
 
 export const DISH_IMAGES = {
   tartine:
